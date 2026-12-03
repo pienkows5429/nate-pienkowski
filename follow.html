@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nate Pienkowski — Follow</title>
+<meta name="description" content="Sign up for occasional updates from Nate Pienkowski.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: #F1EEE6;
+    color: #1a1a18;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* NAV — same monogram tile and link style as the main site, dark on cream */
+  .np-nav { display: flex; justify-content: space-between; align-items: center; padding: clamp(14px, 1.5vw, 30px) clamp(16px, 3vw, 56px); }
+  .np-mono-tile {
+    width: clamp(36px, 3.2vw, 60px); height: clamp(36px, 3.2vw, 60px);
+    background: #1a1a18; border-radius: clamp(7px, 0.7vw, 12px);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-weight: 500;
+    font-size: clamp(13px, 1.2vw, 22px); color: #fff; letter-spacing: -0.005em;
+    text-decoration: none;
+  }
+  .np-nav-links { display: flex; gap: clamp(18px, 2vw, 36px); }
+  .np-nav-link { font-size: clamp(12px, 0.85vw, 14px); font-weight: 500; letter-spacing: 0.04em; color: rgba(26,26,24,0.7); text-decoration: none; transition: color 0.2s ease; }
+  .np-nav-link:hover { color: #1a1a18; }
+
+  /* MAIN */
+  main { flex: 1; display: flex; align-items: center; padding: clamp(40px, 6vw, 96px) 16px clamp(56px, 8vw, 120px); }
+  .np-inner { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 clamp(0px, 2vw, 20px); }
+  .np-eyebrow {
+    font-size: clamp(11px, 1vw, 14px); font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
+    color: #1a1a18; margin: 0 0 clamp(16px, 1.8vw, 28px);
+  }
+  h1 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 500; font-size: clamp(32px, 4.4vw, 64px);
+    line-height: 1.12; letter-spacing: -0.018em;
+    margin: 0 0 clamp(16px, 1.8vw, 24px); max-width: 720px;
+  }
+  .np-sub {
+    font-size: clamp(15px, 1.15vw, 19px); line-height: 1.55; letter-spacing: -0.005em;
+    color: rgba(26,26,24,0.78); margin: 0 0 clamp(28px, 3vw, 44px); max-width: 540px;
+  }
+
+  /* FORM — mirrors the site's CTA form, inverted for the cream background */
+  .np-form { display: flex; flex-wrap: wrap; gap: 10px; max-width: 640px; }
+  .np-input {
+    flex: 1 1 200px; min-width: 0;
+    background: transparent;
+    border: 1px solid rgba(26,26,24,0.3);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-family: 'Inter', sans-serif; font-size: 16px; color: #1a1a18;
+    outline: none; transition: border-color 0.2s ease;
+  }
+  .np-input::placeholder { color: rgba(26,26,24,0.45); }
+  .np-input:focus { border-color: #1a1a18; }
+  .np-btn {
+    font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    background: #1a1a18; color: #F1EEE6; border: none;
+    padding: 15px 26px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    transition: background 0.2s ease;
+  }
+  .np-btn:hover { background: #252628; }
+  .np-btn:disabled { opacity: 0.6; cursor: default; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .np-msg { font-size: 14px; color: #9a2a1f; margin: 14px 0 0; min-height: 1px; }
+  .np-note { font-size: 12.5px; color: rgba(26,26,24,0.5); margin: 16px 0 0; }
+
+  .np-done h2 {
+    font-family: 'Source Serif 4', Georgia, serif; font-weight: 500;
+    font-size: clamp(28px, 3.4vw, 48px); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 12px;
+  }
+  .np-done p { font-size: clamp(15px, 1.15vw, 19px); color: rgba(26,26,24,0.78); margin: 0 0 28px; }
+  .np-link-btn {
+    display: inline-block; text-decoration: none;
+    font-size: 12.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #1a1a18; border: 1px solid rgba(26,26,24,0.3); padding: 13px 22px; border-radius: 8px;
+  }
+  .np-link-btn:hover { border-color: #1a1a18; }
+
+  /* FOOTER — same as main site */
+  .np-footer { background: #1a1a18; padding: 28px clamp(16px, 3vw, 36px); }
+  .np-footer-inner { max-width: 1100px; margin: 0 auto; font-size: 11px; color: rgba(255,255,255,0.45); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .np-footer-inner .divider { color: rgba(255,255,255,0.2); }
+  .np-footer-link { color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s ease; }
+  .np-footer-link:hover { color: rgba(255,255,255,0.85); }
+</style>
+</head>
+<body>
+  <nav class="np-nav">
+    <a href="https://natepienkowski.com/" class="np-mono-tile" aria-label="Nate Pienkowski home">N.P.</a>
+    <div class="np-nav-links">
+      <a href="https://natepienkowski.com/about.html" class="np-nav-link">About</a>
+      <a href="https://natepienkowski.com/" class="np-nav-link">Home</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="np-inner">
+      <div id="formView">
+        <p class="np-eyebrow">Nate Pienkowski, PhD</p>
+        <h1>Follow what I'm working on.</h1>
+        <p class="np-sub">Occasional updates on new ventures, tools, and opportunities. Leave your name and email and I'll keep you posted.</p>
+
+        <form id="signup" class="np-form" novalidate>
+          <label for="name" class="sr">Name</label>
+          <input id="name" name="name" class="np-input" type="text" placeholder="Your name" autocomplete="name" required maxlength="120">
+          <label for="email" class="sr">Email</label>
+          <input id="email" name="email" class="np-input" type="email" placeholder="Your email" autocomplete="email" required maxlength="200">
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button id="submitBtn" type="submit" class="np-btn">Sign me up →</button>
+        </form>
+        <p id="msg" class="np-msg" role="status"></p>
+        <p class="np-note">Your email is only used for these updates.</p>
+      </div>
+
+      <div id="doneView" class="np-done" hidden>
+        <p class="np-eyebrow">You're on the list</p>
+        <h2>Thanks for following along.</h2>
+        <p>I'll be in touch when there's something worth sharing.</p>
+        <a href="https://natepienkowski.com/" class="np-link-btn">Back to the site →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="np-footer">
+    <div class="np-footer-inner">
+      <span>Nate Pienkowski</span><span class="divider">·</span>
+      <a href="https://natepienkowski.com/" class="np-footer-link">natepienkowski.com</a><span class="divider">·</span>
+      <span>nate@natepienkowski.com</span><span class="divider">·</span>
+      <a href="https://www.linkedin.com/in/nathan-pienkowski-phd/" target="_blank" rel="noopener" class="np-footer-link">LinkedIn</a><span class="divider">·</span>
+      <span>© <span id="yr">2026</span></span>
+    </div>
+  </footer>
+
+<script>
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJ90_-qxpKT1HOlbFmXq2Cj7btu33GrC1kww1gwxQTQ5fZmjdGe5tGiPVZflCezfre8g/exec";
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  var form = document.getElementById("signup");
+  var msg = document.getElementById("msg");
+  var btn = document.getElementById("submitBtn");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    msg.textContent = "";
+
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+
+    if (!name) { msg.textContent = "Please enter your name."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "Please enter a valid email address."; return; }
+
+    btn.disabled = true;
+    btn.textContent = "Signing you up…";
+
+    var body = new URLSearchParams();
+    body.append("name", name);
+    body.append("email", email);
+    body.append("website", form.website.value);
+
+    fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: body })
+      .then(function () {
+        document.getElementById("formView").hidden = true;
+        document.getElementById("doneView").hidden = false;
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = "Sign me up →";
+        msg.textContent = "Something went wrong. Please try again.";
+      });
+  });
+</script>
+</body>
+</html>
